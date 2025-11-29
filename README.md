@@ -1,112 +1,60 @@
-🎬 Online Movie Ticket Booking System
+# Online Movie Ticket Booking System
 
-A full-stack DBMS project inspired by BookMyShow, built using React.js, Node.js, and MySQL, with complete implementation of database Triggers, Stored Procedures, Stored Functions, and Transactions.
+## Project Overview
+This is a full-stack Online Movie Ticket Booking System inspired by BookMyShow.  
+Users can select their city, view movies, check showtimes, choose seats, make bookings, and cancel bookings.  
+The system integrates React (frontend), Node.js/Express (backend), and MySQL (DBMS).
 
-📌 Project Overview
+---
 
-The Online Movie Ticket Booking System provides a seamless platform for users to:
+## Features
 
-Select a city
+### User Features
+- User Registration and Login  
+- City Selection  
+- Movie Listing by City  
+- Show and Theatre Listing  
+- Real-Time Seat Selection  
+- Secure Ticket Booking  
+- Payment Simulation  
+- View My Bookings  
+- Cancel Bookings  
 
-Browse movies available in that city
+### Database Features
+- Normalized Database (3NF)  
+- ShowSeat Model for per-show seat availability  
+- SQL Triggers  
+- Stored Procedures  
+- Stored Functions  
+- SQL Transactions with row-level locking (`FOR UPDATE`)  
 
-View theatres and shows
+---
 
-Pick seats using a real-time seat grid
+## Tech Stack
 
-Book tickets securely
+### Frontend
+- React.js  
+- React Router  
+- Axios  
+- Context API  
 
-Make simulated payments
+### Backend
+- Node.js  
+- Express.js  
+- MySQL2  
+- JSON Web Token Authentication  
 
-View and cancel bookings
+### Database
+- MySQL  
+- Triggers  
+- Stored Procedures  
+- Stored Functions  
 
-This system demonstrates a complete end-to-end integration of frontend, backend, and database layers, with strong usage of DBMS concepts.
+---
 
-⭐ Features
-🎟 User Features
+## Project Structure
 
-User Registration & Login
-
-City Selection
-
-Movie Listing
-
-Theatre & Show Listing
-
-Seat Selection (Live Availability)
-
-Seat Locking (Race-condition safe)
-
-Payment Simulation
-
-View My Bookings
-
-Booking Cancellation
-
-🛠 Database (DBMS) Features
-
-Normalized database (3NF)
-
-ShowSeat table for seat availability per show
-
-Triggers
-
-Auto-confirm booking after payment
-
-Auto-book seats after assignment
-
-Stored Procedures
-
-Create booking
-
-Assign seats
-
-Cancel booking
-
-Fetch available seats
-
-Stored Functions
-
-Show price
-
-Total seats
-
-Available seats
-
-Transactions with ROW LOCKING (FOR UPDATE) to prevent double booking
-
-🧱 Tech Stack
-Frontend
-
-React.js
-
-React Router
-
-Axios
-
-Context API
-
-Backend
-
-Node.js
-
-Express.js
-
-JWT Authentication
-
-MySQL2
-
-Database
-
-MySQL
-
-Triggers & Stored Procedures
-
-Functions
-
-Transactions
-
-📂 Project Structure
+```
 Online-Movie-Ticket-Booking-System/
 │
 ├── frontend/
@@ -129,172 +77,150 @@ Online-Movie-Ticket-Booking-System/
 │   ├── triggers_procedures_functions.sql
 │
 └── README.md
+```
 
-🗄 Database Design
-✔ ER Model Entities
+---
 
-City
+## Database Design
 
-Theatre
+### Entities
+- City  
+- Theatre  
+- Screen  
+- Seat  
+- Movie  
+- ShowTable  
+- ShowSeat  
+- User  
+- Booking  
+- BookingSeat  
+- Payment  
 
-Screen
+### Relationships
+- City → Theatre (1:M)  
+- Theatre → Screen (1:M)  
+- Screen → Seat (1:M)  
+- Movie → ShowTable (1:M)  
+- ShowTable → ShowSeat (1:M)  
+- User → Booking (1:M)  
+- Booking → Payment (1:1)  
+- Booking → BookingSeat (1:M)  
 
-Seat
+---
 
-Movie
+## How to Run the Project
 
-ShowTable
+### Backend Setup
 
-ShowSeat
-
-User
-
-Booking
-
-BookingSeat
-
-Payment
-
-✔ Relationships (Summary)
-
-City → Theatre
-
-Theatre → Screen
-
-Screen → Seat
-
-Movie → Shows
-
-Show → ShowSeat
-
-User → Booking
-
-Booking → Payment
-
-Booking → BookingSeat
-
-🚀 How to Run the Project
-🔧 Backend Setup
+```
 cd backend
 npm install
-npm start
+node server.js
+```
 
+Create `.env`:
 
-Create .env:
-
+```
 DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=yourpassword
 DB_NAME=bookmyshow_db
 JWT_SECRET=your_secret_key
+```
 
-🎨 Frontend Setup
+---
+
+### Frontend Setup
+
+```
 cd frontend
 npm install
 npm start
+```
 
+Runs at:  
+http://localhost:3000
 
-Runs at: http://localhost:3000
+---
 
-🗄 Database Setup
+### Database Setup
 
-Open MySQL Workbench
-
-Create DB:
-
+1. Create database:
+```
 CREATE DATABASE bookmyshow_db;
+```
 
-
-Import in order:
-
+2. Import SQL files:
+```
 database/schema.sql
 database/sample_data.sql
 database/triggers_procedures_functions.sql
+```
 
-📌 DBMS Components
-🟦 Stored Procedures
+---
 
-proc_create_booking
+## DBMS Components
 
-proc_assign_seats
+### Stored Procedures
+- proc_create_booking  
+- proc_assign_seats  
+- proc_cancel_booking  
+- proc_get_available_seats  
 
-proc_cancel_booking
+### Triggers
+- trg_after_payment  
+- trg_after_bookingSeat  
 
-proc_get_available_seats
+### Functions
+- func_show_price  
+- func_seat_count  
+- func_available_seat_count  
 
-🟧 Triggers
+---
 
-trg_after_payment
+## API Endpoints
 
-trg_after_bookingSeat
+### User
+- POST /api/users/register  
+- POST /api/users/login  
 
-🟩 Functions
+### Movies
+- GET /api/movies/:city_id  
 
-func_show_price
+### Shows
+- GET /api/shows/:movie_id  
 
-func_seat_count
+### Seats
+- GET /api/seats/:show_id  
 
-func_available_seat_count
+### Booking
+- POST /api/bookings  
+- GET /api/bookings/user/:id  
+- POST /api/bookings/:booking_id/cancel  
 
-📡 API Endpoints
-👤 User
+### Payment
+- POST /api/payment  
 
-POST /api/users/register
+---
 
-POST /api/users/login
+## Results
+- Real-time seat availability  
+- Zero double booking  
+- Automatic trigger-based updates  
+- Smooth frontend-backend integration  
+- Robust cancellation logic  
 
-🎬 Movies
+---
 
-GET /api/movies/:city_id
+## Future Enhancements
+- Real Payment Gateway Integration  
+- QR Code Ticket Generation  
+- Email/SMS Notifications  
+- Admin Dashboard  
+- Movie Recommendations  
+- Dynamic Pricing Algorithms    
 
-🎞 Shows
+---
 
-GET /api/shows/:movie_id
-
-🪑 Seats
-
-GET /api/seats/:show_id
-
-🎟 Booking
-
-POST /api/bookings
-
-GET /api/bookings/user/:id
-
-POST /api/bookings/:booking_id/cancel
-
-💳 Payment
-
-POST /api/payment
-
-📊 Results
-
-Seat booking works with no conflicts
-
-SQL triggers automate seat status and booking confirmation
-
-Cancellation properly frees seats
-
-Frontend and backend integration smooth
-
-Real-time show seat updates work without errors
-
-🔮 Future Enhancements
-
-Real Payment Gateway (Razorpay/Stripe)
-
-QR Ticket Generation
-
-Email/SMS Notifications
-
-Admin Panel
-
-Movie Recommendations
-
-Show-based dynamic pricing
-
-👨‍💻 Author
-
-Mithun Prasad
-PES University
-DBMS Laboratory Project
+## GitHub Repository
+https://github.com/MithunS23/Online-Movie-Ticket-Booking-System
